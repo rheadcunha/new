@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Light mode — "clinical paper" palette */
+  --paper: #fafaf8;
+  --mist: #eaf5f2;      /* teal-tinted pastel, alt section bg */
+  --powder: #eef1fa;    /* lavender-blue pastel, alt section bg */
+  --surface: #ffffff;
+  --surface-rgb: 255 255 255;
+  --ink: #15191c;
+  --ink-soft: #4b5358;
+  --ink-faint: #8c9498;
+  --line: #e3e6e2;
+
+  --teal: #0e6f6b;
+  --teal-rgb: 14 111 107;
+  --teal-deep: #0a5552;
+  --teal-soft: #dcefec;
+
+  --coral: #e2613f;
+  --coral-soft: #fbe8e1;
+
+  color-scheme: light;
+}
+
+.dark {
+  --paper: #0b1110;
+  --mist: #101a18;
+  --powder: #10141d;
+  --surface: #121a19;
+  --surface-rgb: 18 26 25;
+  --ink: #edefec;
+  --ink-soft: #9ba8a5;
+  --ink-faint: #5e6967;
+  --line: #1f2b29;
+
+  --teal: #3fc4ba;
+  --teal-rgb: 63 196 186;
+  --teal-deep: #6fdcd3;
+  --teal-soft: #15302d;
+
+  --coral: #f0805a;
+  --coral-soft: #2a1a14;
+
+  color-scheme: dark;
+}
+
+* {
+  border-color: var(--line);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-feature-settings: "ss01", "ss02", "cv01";
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+::selection {
+  background-color: var(--teal);
+  color: var(--paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Glassmorphism utility for the sticky nav and floating panels */
+.glass {
+  background-color: color-mix(in srgb, var(--surface) 72%, transparent);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+}
+
+/* Numeric / data figures rendered in mono, used for statistics & results */
+.figure {
+  font-family: var(--font-plex-mono);
+  font-feature-settings: "tnum";
+  letter-spacing: -0.02em;
+}
+
+.balance {
+  text-wrap: balance;
+}
+
+/* Thin gradient hairline used as a section divider, echoes a chart baseline */
+.baseline-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--line) 15%,
+    var(--line) 85%,
+    transparent
+  );
+}
+
+.container-page {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .container-page {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}
